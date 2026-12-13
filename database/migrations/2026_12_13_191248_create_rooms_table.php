@@ -1,0 +1,36 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+    /**
+     * Run the migrations.
+     */
+    public function up(): void
+    {
+        Schema::create('rooms', function (Blueprint $table) {
+            $table->id();
+            $table->string('number', 10)->unique();
+            $table->unsignedTinyInteger('floor')->default(1);
+            $table->string('type', 50);
+            $table->decimal('price', 12, 2);
+            $table->string('size', 20)->nullable();
+            $table->enum('status', ['available', 'occupied', 'maintenance'])->default('available')->index();
+            $table->text('description')->nullable();
+            $table->string('photo')->nullable();
+            $table->softDeletes();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     */
+    public function down(): void
+    {
+        Schema::dropIfExists('rooms');
+    }
+};
