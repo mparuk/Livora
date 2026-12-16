@@ -2,22 +2,23 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Lease extends Model
 {
     //
     use HasFactory;
+
     protected $fillable = [
-        'tenant_id', 
-        'room_id', 
-        'start_date', 
-        'end_date', 
+        'tenant_id',
+        'room_id',
+        'start_date',
+        'end_date',
         'monthly_price',
-        'deposit', 
-        'due_day', 
-        'status', 
+        'deposit',
+        'due_day',
+        'status',
         'notes',
     ];
 
@@ -46,7 +47,7 @@ class Lease extends Model
         return $this->hasMany(Invoice::class);
     }
 
-    public function scopeActive($query) //kalau di laptop kalian muncul pesan warna biru di baris ini, itu aman saja ya biarin
+    public function scopeActive($query) // kalau di laptop kalian muncul pesan warna biru di baris ini, itu aman saja ya biarin
     {
         return $query->where('status', 'active');
     }

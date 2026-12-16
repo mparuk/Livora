@@ -2,19 +2,20 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Expense extends Model
 {
     //
     use HasFactory;
+
     protected $fillable = [
-        'created_by', 
-        'category', 
-        'description', 
-        'amount', 
-        'expense_date', 
+        'created_by',
+        'category',
+        'description',
+        'amount',
+        'expense_date',
         'receipt_path',
     ];
 
