@@ -1,12 +1,12 @@
 <?php
 
+use App\Http\Controllers\Admin\TenantController;
 use App\Http\Controllers\PlaceholderModuleController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     $modules = [
-        'tenants' => 'Penghuni',
         'rooms' => 'Kamar',
         'facilities' => 'Fasilitas',
         'leases' => 'Sewa',
@@ -46,4 +46,6 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
             app(PlaceholderModuleController::class)->destroy($request, 'admin', $module, $id)
         )->name("{$module}.destroy");
     }
+
+    Route::resource('tenants', TenantController::class);
 });
