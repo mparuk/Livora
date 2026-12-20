@@ -2,7 +2,16 @@
 
 use Illuminate\Support\Facades\Route;
 
-// SEMENTARA
+Route::middleware('auth')->group(function () {
+    Route::get('/admin/dashboard', function () {
+        abort_unless(auth()->user()->isAdmin(), 403);
 
-Route::get('/admin/dashboard', fn () => view('placeholders.dashboard', ['role' => 'admin']))->name('admin.dashboard');
-Route::get('/penghuni/dashboard', fn () => view('placeholders.dashboard', ['role' => 'penghuni']))->name('penghuni.dashboard');
+        return view('placeholders.dashboard', ['role' => 'admin']);
+    })->name('admin.dashboard');
+
+    Route::get('/penghuni/dashboard', function () {
+        abort_unless(auth()->user()->isPenghuni(), 403);
+
+        return view('placeholders.dashboard', ['role' => 'penghuni']);
+    })->name('penghuni.dashboard');
+});
