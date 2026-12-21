@@ -2,9 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
-use Illuminate\Database\Seeder;
 use App\Models\Announcement;
 use App\Models\Complaint;
 use App\Models\Expense;
@@ -14,12 +11,12 @@ use App\Models\Lease;
 use App\Models\Payment;
 use App\Models\Room;
 use App\Models\Tenant;
+use App\Models\User;
 use Carbon\CarbonInterface;
+use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    
-
     /**
      * Seed the application's database.
      */

@@ -3,9 +3,9 @@
 namespace Database\Factories;
 
 use App\Models\Lease;
-use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Models\Room;
 use App\Models\Tenant;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends Factory<Lease>

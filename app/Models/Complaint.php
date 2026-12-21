@@ -2,23 +2,24 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Complaint extends Model
 {
     //
     use HasFactory;
+
     protected $fillable = [
-        'tenant_id', 
-        'room_id', 
-        'category', 
-        'title', 
-        'description', 
+        'tenant_id',
+        'room_id',
+        'category',
+        'title',
+        'description',
         'photo',
-        'status', 
-        'admin_response', 
-        'responded_by', 
+        'status',
+        'admin_response',
+        'responded_by',
         'resolved_at',
     ];
 

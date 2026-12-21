@@ -2,20 +2,21 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Invoice extends Model
 {
     //
     use HasFactory;
+
     protected $fillable = [
-        'lease_id', 
-        'invoice_number', 
-        'period', 
-        'amount', 
+        'lease_id',
+        'invoice_number',
+        'period',
+        'amount',
         'due_date',
-        'status', 
+        'status',
         'paid_at', 'notes',
     ];
 

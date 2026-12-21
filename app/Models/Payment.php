@@ -2,22 +2,23 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Payment extends Model
 {
     //
     use HasFactory;
+
     protected $fillable = [
-        'invoice_id', 
-        'amount', 
-        'method', 
-        'paid_date', 
+        'invoice_id',
+        'amount',
+        'method',
+        'paid_date',
         'proof_path',
-        'status', 
-        'verified_by', 
-        'verified_at', 
+        'status',
+        'verified_by',
+        'verified_at',
         'reject_reason',
     ];
 

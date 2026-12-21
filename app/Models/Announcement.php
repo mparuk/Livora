@@ -2,19 +2,20 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
 
 class Announcement extends Model
 {
     //
     use HasFactory;
+
     protected $fillable = [
-        'created_by', 
-        'title', 
-        'content', 
-        'is_pinned', 
-        'published_at', 
+        'created_by',
+        'title',
+        'content',
+        'is_pinned',
+        'published_at',
         'expired_at',
     ];
 
@@ -32,7 +33,7 @@ class Announcement extends Model
         return $this->belongsTo(User::class, 'created_by');
     }
 
-    public function scopeActive($query) //kalau di laptop kalian muncul pesan warna biru di baris ini, itu aman saja ya biarin
+    public function scopeActive($query) // kalau di laptop kalian muncul pesan warna biru di baris ini, itu aman saja ya biarin
     {
         return $query
             ->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()))

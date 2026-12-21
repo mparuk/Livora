@@ -3,8 +3,8 @@
 namespace Database\Factories;
 
 use App\Models\Invoice;
-use Illuminate\Database\Eloquent\Factories\Factory;
 use App\Models\Lease;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
  * @extends Factory<Invoice>
