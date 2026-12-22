@@ -8,6 +8,10 @@ Route::get('/', function () {
     return view('welcome');
 });
 
+Route::get('/admin/invoices', function () {
+    return view('admin.invoices');
+})->name('admin.invoices');
+
 Route::get('/dashboard', DashboardRedirectController::class)
     ->middleware('auth')
     ->name('dashboard');
@@ -23,3 +27,4 @@ require __DIR__.'/auth.php';
 foreach (glob(base_path('routes/modules/*.php')) as $file) {
     require $file;
 }
+
