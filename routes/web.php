@@ -12,6 +12,14 @@ Route::get('/admin/invoices', function () {
     return view('admin.invoices');
 })->name('admin.invoices');
 
+Route::get('/tenant/invoices', function () {
+    return view('tenant.invoices');
+})->name('tenant.invoices');
+
+Route::get('/receipts/payment', function () {
+    return view('receipts.payment');
+})->name('receipts.payment');
+
 Route::get('/dashboard', DashboardRedirectController::class)
     ->middleware('auth')
     ->name('dashboard');
